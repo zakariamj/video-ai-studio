@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video AI Studio</title>
+<style>
+body{margin:0;background:#101116;color:white;font-family:Arial,sans-serif}
+header,section{padding:20px;margin:15px;background:#1c1e28;border-radius:12px}
+h1{color:#a98bff}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;background:#11131a;color:white;border:1px solid #555;border-radius:7px}
+textarea{min-height:120px}
+button{padding:12px;margin:5px;background:#7957e8;color:white;border:0;border-radius:7px}
+#scenes article{padding:12px;background:#303343;margin:8px 0;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎬 Video AI Studio</h1>
+<p>Studio personnel de création de films</p>
+</header>
+<section>
+<label>Langue</label>
+<select id="lang" onchange="document.documentElement.dir=this.value==='ar'?'rtl':'ltr'">
+<option value="fr">Français</option>
+<option value="ar">العربية</option>
+<option value="en">English</option>
+</select>
+</section>
+<section>
+<h2>Choisis ton mode</h2>
+<button onclick="mode='Automatique'">Automatique</button>
+<button onclick="mode='Réalisateur'">Réalisateur</button>
+<button onclick="mode='Mixte'">Mixte</button>
+</section>
+<section>
+<h2>Ton film</h2>
+<textarea id="story" placeholder="Raconte ton histoire..."></textarea>
+<label>Durée</label>
+<select id="duration">
+<option>15 minutes</option>
+<option>30 minutes</option>
+<option>60 minutes</option>
+<option>120 minutes</option>
+</select>
+<label>Style</label>
+<select id="style">
+<option>Cinéma ultra-réaliste</option>
+<option>Documentaire</option>
+<option>Action</option>
+<option>Science-fiction</option>
+</select>
+<label>Langue des dialogues</label>
+<select id="voice">
+<option>Français</option>
+<option>Arabe</option>
+<option>Anglais</option>
+<option>Multilingue</option>
+</select>
+</section>
+<section>
+<h2>Importer photos et vidéos</h2>
+<input type="file" id="media" accept="image/*,video/*" multiple>
+</section>
+<section>
+<h2>Préparer les scènes</h2>
+<button onclick="prepare()">Préparer mon film</button>
+<button onclick="save()">Enregistrer</button>
+<div id="scenes"></div>
+<p id="status"></p>
+</section>
+<script>
+let mode="Automatique";
+let scenes=[];
+function prepare(){
+let story=document.getElementById("story").value;
+if(!story){alert("Écris ton histoire d'abord.");return;}
+scenes=[];
+for(let i=1;i<=15;i++){
+scenes.push({number:i,story:story});
+}
+document.getElementById("scenes").innerHTML="";
+scenes.forEach(s=>{
+let article=document.createElement("article");
+article.textContent="Scène "+s.number+" : "+s.story;
+document.getElementById("scenes").appendChild(article);
+});
+document.getElementById("status").textContent="Découpage préparé. Le moteur vidéo IA reste à connecter.";
+}
+function save(){
+let project={mode,story:document.getElementById("story").value,duration:document.getElementById("duration").value,style:document.getElementById("style").value,voice:document.getElementById("voice").value,scenes};
+localStorage.setItem("videoAIStudio",JSON.stringify(project));
+document.getElementById("status").textContent="Projet enregistré sur cet appareil.";
+}
+</script>
+</body>
+</html>
+I
